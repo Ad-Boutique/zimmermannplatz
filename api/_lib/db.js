@@ -63,6 +63,8 @@ async function ensureSchema() {
   for (const top of TOPS) {
     await sql`INSERT INTO einheiten (top, status, price, updated_by) VALUES (${top}, 'frei', ${START[top]}, 'Start Justimmo 10.11.2026') ON CONFLICT (top) DO NOTHING`;
   }
+  /* Einheiten, die es nicht mehr gibt (z. B. Top 4 und Top 5 seit Zusammenlegung zu Top 4+5 am 03.12.2026), entfernen */
+  await sql`DELETE FROM einheiten WHERE NOT (top = ANY(${TOPS}))`;
   /* Einmalige Status-Aenderungen auf Zuruf des Vertriebs (_lib/einheiten.js AENDERUNGEN), je Name genau einmal */
   await sql`CREATE TABLE IF NOT EXISTS migrationen (name TEXT PRIMARY KEY, at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   for (const a of AENDERUNGEN) {

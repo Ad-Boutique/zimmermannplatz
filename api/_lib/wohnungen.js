@@ -34,34 +34,22 @@ module.exports = {
   "zone": "bestand",
   "plan": "top-2"
  },
- "4": {
-  "top": "4",
+ "4+5": {
+  "top": "4+5",
   "levelName": "1. Stock",
-  "rooms": 2,
-  "area": 55.1,
+  "rooms": 4,
+  "area": 115.33,
   "out": [
    {
     "type": "Balkon",
     "m2": 10.98
    }
   ],
-  "storage": 3.52,
-  "height": "333 / 353 cm",
-  "kind": "Altbau, saniert",
+  "storage": 7.13,
+  "height": "290 bis 330 cm",
+  "kind": "Altbau, saniert und zusammengelegt",
   "zone": "bestand",
-  "plan": "top-4"
- },
- "5": {
-  "top": "5",
-  "levelName": "1. Stock",
-  "rooms": 2,
-  "area": 55.34,
-  "out": [],
-  "storage": 3.52,
-  "height": "333 / 353 cm",
-  "kind": "Altbau, saniert",
-  "zone": "bestand",
-  "plan": "top-5"
+  "plan": "top-4-5"
  },
  "6": {
   "top": "6",

@@ -51,6 +51,9 @@ for r in rows[1:]:
 ART = {"Loggia": "loggia", "Balkon": "balcony", "Terrasse": "terrace", "Podest": "terrace", "Dachterrasse": "roof", "Garten": "garden"}
 de = lambda n: ("%.2f" % n).replace(".", ",")
 
+# Zusammenlegung laut Pia Schelling 03.12.2026: Top 4 und Top 5 werden Top 4+5 (nicht in der Preisliste, Daten laut Verkaufsplan Index A)
+for alt in ("4", "5"): liste.pop(alt, None)
+liste["4+5"] = {"area": 115.33, "rooms": 4, "loggia": None, "balcony": 10.98, "terrace": None, "roof": None, "garden": None, "storage": 7.13, "price": 890000}
 ok(set(liste) == set(units), "Einheiten unterschiedlich: nur Liste %s, nur Finder %s" % (sorted(set(liste) - set(units)), sorted(set(units) - set(liste))))
 for top, u in units.items():
     L = liste.get(top)
@@ -80,8 +83,8 @@ for top, u in units.items():
         ok((de(o["m2"]) + " m2") in t or (de(o["m2"]) + "m2") in t, "Top %s %s %s nicht im Plan" % (top, o["type"], de(o["m2"])))
         label = {"Terrasse": r"Terr(?:asse|\.)"}.get(o["type"], o["type"])
         ok(re.search(label, t) is not None, "Top %s Bezeichnung %s nicht im Plan" % (top, o["type"]))
-    h = u["height"].split(",")[0].replace("bis ", "").replace(" cm", "").replace(" ", "")
-    ok(h.replace("/", " / ") in t or h in t.replace(" ", "") or ("0 - " + h) in t, "Top %s Raumhöhe %s nicht im Plan" % (top, u["height"]))
+    h = u["height"].split(",")[0].replace(" bis ", " - ").replace("bis ", "").replace(" cm", "").replace(" ", "")
+    ok(h.replace("/", " / ") in t or h in t.replace(" ", "") or ("0 - " + h) in t or h.replace("-", " - ") in t, "Top %s Raumhöhe %s nicht im Plan" % (top, u["height"]))
 
 ok(os.path.exists(os.path.join(ROOT, "assets/plaene/zimmermannplatz-6-verkaufsplaene-gesamt.pdf")), "Gesamt-PDF fehlt")
 # Einheiten der Status- und Preispflege (api/_lib/einheiten.js) muessen mit dem Finder uebereinstimmen

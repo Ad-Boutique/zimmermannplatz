@@ -14,6 +14,7 @@ Award-fähiger One-Pager für das Wohnprojekt Zimmermannplatz 6, 1090 Wien. Die 
 | 29.09.2026 | Kontaktformular zusätzlich zum Finder, ZIMM6 als Projektentwicklung |
 | 30.09.2026 | Verbindliche Kundenzahlen auf allen Seiten |
 | 02.10.2026 | Lagekarte als Kartenfahrt statt Radius-Grafik |
+| 04.12.2026 | Top 4 und Top 5 zusammengelegt zu Top 4+5 (Pia 03.12.), Website zählt 14 Wohneinheiten, davon 8 Altbau |
 | 15.10.2026 | Kontaktformular vorübergehend aus, Anfragen nur über den Wohnungsfinder (Empfehlung an Vertrieb/Pia) |
 | 12.10.2026 | Lageplan: Nummern immer sichtbar, keine Pin-Einblendung per Scroll mehr (Kundenwunsch) |
 | 10.11.2026 | Justimmo-Schnittstelle entfernt (Pia 28.10.), Status und Preise pflegt der Vertrieb im Admin, Anfragen nur noch im Admin und per Mail |
