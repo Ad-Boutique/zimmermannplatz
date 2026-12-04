@@ -27,7 +27,7 @@ Stand 02.10.2026
 
 ## Erledigt
 
-- 04.12.2026 ENTWURF lokal (Mail Pia 03.12.): Top 7 verkauft, Top 14+15 verfügbar, Top 6 reserviert; Top 4 und Top 5 zusammengelegt zu Top 4+5 (115,33 m², 4 Zimmer, Balkon 10,98, Keller 7,13, 890.000 €, Plan Index A 24.11.); Zahlen auf der Seite 14 Wohneinheiten, 8 Altbau; Gesamt-PDF der Verkaufspläne zeigt noch Top 4 und 5 getrennt
+- 04.12.2026 LIVE (Freigabe Daniel, Mail Pia 03.12.): Top 7 verkauft, Top 14+15 verfügbar, Top 6 reserviert; Top 4 und Top 5 zusammengelegt zu Top 4+5 (115,33 m², 4 Zimmer, Balkon 10,98, Keller 7,13, 890.000 €, Plan Index A 24.11.); Zahlen auf der Seite 14 Wohneinheiten, 8 Altbau; Gesamt-PDF der Verkaufspläne zeigt noch Top 4 und 5 getrennt
 - 25.11.2026 LIVE (Freigabe Daniel): Innenvisualisierungen (Mail Pia 25.11., Stand 23.11.) in assets/img/innen (2000 px und 720 px); Wohnen-Karten mit Top 17 und Top 23, Ausstattung Böden (Top 14) und Bad (Top 23), Bilder im Finder auf Wunsch Daniel wieder entfernt, nur 4 Bilder im Repo
 - 25.11.2026 Zähler im Finder zählt nur freie Einheiten als verfügbar, reserviert und verkauft getrennt ("12 von 16 Einheiten verfügbar, 3 reserviert, 1 verkauft"), Wunsch Pia 18.11.
 - 18.11.2026 Status laut Mail Pia: Top 1 (Geschäftslokal) reserviert, Top 2 verkauft, Top 7 und Top 14+15 reserviert; eingespielt als einmalige Änderung (AENDERUNGEN in api/_lib/einheiten.js, Tabelle migrationen), weil der Admin-Zugang in Vercel noch fehlt
