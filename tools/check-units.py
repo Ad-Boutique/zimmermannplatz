@@ -54,15 +54,15 @@ de = lambda n: ("%.2f" % n).replace(".", ",")
 # Zusammenlegung laut Pia Schelling 03.12.2026: Top 4 und Top 5 werden Top 4+5 (nicht in der Preisliste, Daten laut Verkaufsplan Index A)
 for alt in ("4", "5"): liste.pop(alt, None)
 liste["4+5"] = {"area": 115.33, "rooms": 4, "loggia": None, "balcony": 10.98, "terrace": None, "roof": None, "garden": None, "storage": 7.13, "price": 890000}
-# Geschaeftslokal laut Verkaufsunterlagen Elisabeth Rohr 09.12.2026 (Ecklokal mit 2 Bueros), noch ohne neuen Verkaufsplan
-liste["1"] = {"area": 172, "rooms": None, "loggia": None, "balcony": None, "terrace": None, "roof": None, "garden": None, "storage": 8, "price": 884000}
+# Geschaeftslokal laut Verkaufsplan Index A 03.12.2026 (Mail Pia 09.12.2026), Keller separat und daher ohne Kellerabteil
+liste["1"] = {"area": 170.67, "rooms": None, "loggia": None, "balcony": None, "terrace": None, "roof": None, "garden": None, "storage": None, "price": 884000}
 ok(set(liste) == set(units), "Einheiten unterschiedlich: nur Liste %s, nur Finder %s" % (sorted(set(liste) - set(units)), sorted(set(units) - set(liste))))
 for top, u in units.items():
     L = liste.get(top)
     if not L: continue
     ok(abs(u["area"] - L["area"]) < 0.005, "Top %s Fläche Finder %s, Liste %s" % (top, u["area"], L["area"]))
     ok(u["rooms"] == L["rooms"], "Top %s Zimmer Finder %s, Liste %s" % (top, u["rooms"], L["rooms"]))
-    ok(abs(u["storage"] - L["storage"]) < 0.005, "Top %s Kellerabteil Finder %s, Liste %s" % (top, u["storage"], L["storage"]))
+    ok((u["storage"] is None and L["storage"] is None) or (u["storage"] is not None and L["storage"] is not None and abs(u["storage"] - L["storage"]) < 0.005), "Top %s Kellerabteil Finder %s, Liste %s" % (top, u["storage"], L["storage"]))
     ok(u["price"] == L["price"], "Top %s Preis Finder %s, Liste %s" % (top, u["price"], L["price"]))
     summe = {}
     for o in u["out"]:
@@ -81,7 +81,7 @@ for top, u in units.items():
     kenn = {0: "EG", 1: "1ST", 2: "2ST", 3: "3ST", 4: "1DG", 5: "2DG"}[u["level"]] + "/" + top.replace("+", "-")
     ok(kenn in t, "Top %s Plan-Kennung %s nicht im Plan" % (top, kenn))
     ok((de(u["area"]) + "m2") in t.replace(" m2", "m2"), "Top %s Fläche %s nicht im Plan" % (top, de(u["area"])))
-    ok((de(u["storage"]) + "m2") in t.replace(" m2", "m2"), "Top %s Kellerabteil %s nicht im Plan" % (top, de(u["storage"])))
+    if u["storage"] is not None: ok((de(u["storage"]) + "m2") in t.replace(" m2", "m2"), "Top %s Kellerabteil %s nicht im Plan" % (top, de(u["storage"])))
     for o in u["out"]:
         ok((de(o["m2"]) + " m2") in t or (de(o["m2"]) + "m2") in t, "Top %s %s %s nicht im Plan" % (top, o["type"], de(o["m2"])))
         label = {"Terrasse": r"Terr(?:asse|\.)"}.get(o["type"], o["type"])

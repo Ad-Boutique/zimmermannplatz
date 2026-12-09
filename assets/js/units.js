@@ -9,13 +9,13 @@
    erreichbar ist, und bleiben bewusst auf dem Stand der Preisliste (tools/check-units.py prueft sie dagegen).
    Top 4 und Top 5 seit 03.12.2026 zusammengelegt zu Top 4+5 (Mail Pia Schelling, Verkaufsplan Index A vom 24.11.2026, Kaufpreis 890.000 EUR);
    Top 4+5 steht nicht in der Preisliste vom 30.09.2026, tools/check-units.py prueft sie gegen den Plan.
-   Top 1 (Geschaeftslokal) seit 09.12.2026 laut Verkaufsunterlagen Elisabeth Rohr: Ecklokal mit 2 Bueros, ca. 172 m2, Keller ca. 8 m2,
-   884.000 EUR zzgl. USt.; Grundriss vorlaeufig als Bild ohne PDF (planPdf: false), bis ein neuer Verkaufsplan vorliegt.
+   Top 1 (Geschaeftslokal) seit 09.12.2026 laut Verkaufsplan Index A 03.12.2026 (Mail Pia Schelling 09.12.): 170,67 m2 Nutzflaeche,
+   884.000 EUR zzgl. USt., ohne Kellerabteil (wird separat verkauft).
    Pruefung: tools/check-units.py vergleicht jeden Wert mit Preisliste und Plan-PDFs. */
 window.Z6_UNITS = [
-  { top: "1", level: 0, levelName: "Erdgeschoss", rooms: null, area: 172, areaCa: true, out: [], storage: 8, storageCa: true, price: 884000, priceNote: "zzgl. USt.",
-    height: "405 cm, Küche und Nassraum 353 cm, Abstellraum und WC 415 cm", aufteilung: "Verkaufsfläche ca. 95 m², 2 Büros mit ca. 24 und 22 m², Küche, 2 Abstellräume, WCs",
-    zone: "gewerbe", kind: "Geschäftslokal, Ecklage", plan: "top-1-geschaeftslokal-2026", planPdf: false, status: "reserviert" },
+  { top: "1", level: 0, levelName: "Erdgeschoss", rooms: null, area: 170.67, out: [], storage: null, price: 884000, priceNote: "zzgl. USt.",
+    height: "405 cm, weitere Räume 333 cm, Nassräume 415 cm, Teeküche und Abstellraum 353 cm", aufteilung: "Geschäftslokal 92,73 m², 2 weitere Räume mit 24,52 und 22,68 m², Teeküche, Nassräume, Abstellraum",
+    zone: "gewerbe", kind: "Geschäftslokal, Ecklage", plan: "top-1-geschaeftslokal-2026", status: "reserviert" },
   { top: "2", level: 0, levelName: "Erdgeschoss", rooms: 4, area: 81.98, out: [{ type: "Podest", m2: 2.74 }, { type: "Garten", m2: 14.54 }], storage: 4.82, price: 475000, height: "333 / 353 cm",
     zone: "bestand", kind: "Altbau, saniert", plan: "top-2", status: "verkauft" },
   { top: "4+5", level: 1, levelName: "1. Stock", rooms: 4, area: 115.33, out: [{ type: "Balkon", m2: 10.98 }], storage: 7.13, price: 890000, height: "290 bis 330 cm",
