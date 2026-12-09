@@ -14,7 +14,8 @@ const START = {
 const AENDERUNGEN = [
   { name: "2026-11-18 Pia Schelling", stand: { "1": "reserviert", "2": "verkauft", "7": "reserviert", "14+15": "reserviert" } },
   { name: "2026-12-03 Pia Schelling", stand: { "7": "verkauft", "14+15": "frei", "6": "reserviert", "4+5": "frei" } },
-  { name: "2026-12-09 Elisabeth Rohr Geschaeftslokal", stand: {}, preis: { "1": 884000 } }
+  { name: "2026-12-09 Elisabeth Rohr Geschaeftslokal", stand: {}, preis: { "1": 884000 } },
+  { name: "2026-12-09 Elisabeth Rohr Ecklokal frei", stand: { "1": "frei" } }
 ];
 
 /* Pruefen und vereinheitlichen; liefert { top, status, price } oder { error } */
