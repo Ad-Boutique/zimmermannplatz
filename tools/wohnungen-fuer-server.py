@@ -10,7 +10,7 @@ arr = src[src.find("window.Z6_UNITS = [") + len("window.Z6_UNITS = "):]
 arr = arr[:arr.find("];") + 1]
 arr = re.sub(r"(\{|,)\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*:", r'\1 "\2":', arr)
 units = json.loads(arr)
-keep = ("top", "levelName", "rooms", "area", "out", "storage", "height", "kind", "zone", "plan")
+keep = ("top", "levelName", "rooms", "area", "areaCa", "out", "storage", "storageCa", "height", "kind", "zone", "plan", "planPdf", "aufteilung", "priceNote")
 data = {u["top"]: {k: u.get(k) for k in keep} for u in units}
 out = ("/* Erzeugt von tools/wohnungen-fuer-server.py aus assets/js/units.js, nicht von Hand aendern.\n"
        "   Wohnungsdaten des Finders fuer den Server (Uebergabe an den Agency Hub). */\n"

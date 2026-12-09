@@ -25,13 +25,14 @@ function wohnung(top, einheit) {
     wohnung_typ: w.kind,
     wohnung_geschoss: w.levelName,
     wohnung_zimmer: gewerbe ? undefined : w.rooms,
-    wohnung_flaeche: m2(w.area),
+    wohnung_flaeche: (w.areaCa ? "ca. " : "") + m2(w.area),
+    wohnung_aufteilung: w.aufteilung || undefined,
     wohnung_freiflaechen: (w.out || []).length ? w.out.map((o) => o.type + " " + m2(o.m2)).join(", ") : "keine",
-    wohnung_kellerabteil: m2(w.storage),
+    wohnung_kellerabteil: w.storage ? (w.storageCa ? "ca. " : "") + m2(w.storage) : undefined,
     wohnung_raumhoehe: w.height,
-    wohnung_kaufpreis: einheit && einheit.price ? eur(einheit.price) : undefined,
+    wohnung_kaufpreis: einheit && einheit.price ? eur(einheit.price) + (w.priceNote ? " " + w.priceNote : "") : undefined,
     wohnung_status: einheit ? STATUS[einheit.status] || einheit.status : undefined,
-    wohnung_plan: w.plan ? WEBSITE + "assets/plaene/zimmermannplatz-6-" + w.plan + ".pdf" : undefined
+    wohnung_plan: w.plan && w.planPdf !== false ? WEBSITE + "assets/plaene/zimmermannplatz-6-" + w.plan + ".pdf" : undefined
   };
 }
 

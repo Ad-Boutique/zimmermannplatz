@@ -368,6 +368,9 @@
   const statusClass = { frei: "", reserviert: "is-reserved", verkauft: "is-sold", demnaechst: "is-soon" };
   const m2 = (n) => n.toFixed(2).replace(".", ",");
   const eur = (n) => "€ " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  /* Flaechen mit "ca." (Geschaeftslokal laut Verkaufsunterlagen) ganzzahlig, sonst zwei Nachkommastellen */
+  const fl = (n, ca) => (ca ? "ca. " + Math.round(n) : m2(n));
+  const preis = (u) => eur(u.price) + (u.priceNote ? " " + u.priceNote : "");
   const PL = window.Z6_PLAENE || { base: "assets/plaene/zimmermannplatz-6-" };
   const planJpg = (u) => PL.base + u.plan + ".jpg";
   const planPdf = (u) => PL.base + u.plan + ".pdf";
@@ -396,7 +399,7 @@
     if (!list.length) body.innerHTML = `<tr class="empty"><td colspan="8">Keine Wohnung entspricht der Auswahl. Filter zurücksetzen oder andere Zimmerzahl wählen.</td></tr>`;
     list.forEach((u) => {
       const tr = document.createElement("tr"); tr.className = "unit" + (state.open === u.top ? " is-open" : "") + (isSoon(u) ? " is-soon" : ""); tr.dataset.top = u.top;
-      tr.innerHTML = `<td class="top">Top ${u.top}</td><td>${u.levelName}</td><td class="rooms${isShop(u) ? " is-shop" : ""}">${isShop(u) ? "Geschäfts&shy;lokal" : u.rooms || "-"}</td><td><span class="num">${m2(u.area)}</span><span class="m2">m²</span></td><td class="out">${outShort(u)}</td><td class="price">${showPrice(u) ? `<span class="num">${eur(u.price)}</span>` : `<span class="muted">-</span>`}</td><td><span class="status ${statusClass[u.status]}">${statusLabel[u.status]}</span></td><td class="chev"><svg><use href="#plus"/></svg></td>`;
+      tr.innerHTML = `<td class="top">Top ${u.top}</td><td>${u.levelName}</td><td class="rooms${isShop(u) ? " is-shop" : ""}">${isShop(u) ? "Geschäfts&shy;lokal" : u.rooms || "-"}</td><td><span class="num">${fl(u.area, u.areaCa)}</span><span class="m2">m²</span></td><td class="out">${outShort(u)}</td><td class="price">${showPrice(u) ? `<span class="num">${eur(u.price)}</span>` : `<span class="muted">-</span>`}</td><td><span class="status ${statusClass[u.status]}">${statusLabel[u.status]}</span></td><td class="chev"><svg><use href="#plus"/></svg></td>`;
       tr.addEventListener("click", () => toggleDetail(u.top));
       body.appendChild(tr);
       if (state.open === u.top) {
@@ -405,10 +408,10 @@
         d.innerHTML = `<td colspan="8"><div class="detail__inner">
           ${u.plan ? `<button type="button" class="detail__plan" data-plan="${u.top}" aria-label="Verkaufsplan ${unitName(u)} vergrößern"><img src="${planJpg(u)}" alt="Verkaufsplan ${unitName(u)}, ${u.levelName}" width="2400" height="1697" loading="lazy"><span class="detail__zoom">Grundriss vergrößern</span></button>` : `<div class="detail__plan detail__plan--none">Grundriss folgt</div>`}
           <div class="detail__facts">
-            <dl><dt>${isShop(u) ? "Nutzfläche" : "Wohnnutzfläche"}</dt><dd>${m2(u.area)} m²</dd>${outRows}${u.storage ? `<dt>Kellerabteil</dt><dd>${m2(u.storage)} m²</dd>` : ""}${isShop(u) || !u.rooms ? "" : `<dt>Zimmer</dt><dd>${u.rooms}</dd>`}<dt>Geschoss</dt><dd>${u.levelName}</dd>${u.height ? `<dt>Raumhöhe</dt><dd>${u.height}</dd>` : ""}${u.kind ? `<dt>Typ</dt><dd>${u.kind}</dd>` : ""}<dt>Kaufpreis</dt><dd>${u.status === "verkauft" ? "verkauft" : isSoon(u) ? "demnächst" : showPrice(u) ? eur(u.price) : "auf Anfrage"}</dd></dl>
+            <dl><dt>${isShop(u) ? "Nutzfläche" : "Wohnnutzfläche"}</dt><dd>${fl(u.area, u.areaCa)} m²</dd>${u.aufteilung ? `<dt>Aufteilung</dt><dd>${u.aufteilung}</dd>` : ""}${outRows}${u.storage ? `<dt>Kellerabteil</dt><dd>${fl(u.storage, u.storageCa)} m²</dd>` : ""}${isShop(u) || !u.rooms ? "" : `<dt>Zimmer</dt><dd>${u.rooms}</dd>`}<dt>Geschoss</dt><dd>${u.levelName}</dd>${u.height ? `<dt>Raumhöhe</dt><dd>${u.height}</dd>` : ""}${u.kind ? `<dt>Typ</dt><dd>${u.kind}</dd>` : ""}<dt>Kaufpreis</dt><dd>${u.status === "verkauft" ? "verkauft" : isSoon(u) ? "demnächst" : showPrice(u) ? preis(u) : "auf Anfrage"}</dd></dl>
             <div class="detail__actions">
               ${u.status === "verkauft" || isSoon(u) ? (isSoon(u) ? `<span class="detail__soon">Kommt demnächst in den Verkauf.</span>` : "") : `<a class="btn btn--terra" href="#" data-inquire="${u.top}">Anfragen <svg class="arr"><use href="#arrow"/></svg></a>`}
-              ${u.plan ? `<a class="textlink" href="${planPdf(u)}" download>Verkaufsplan als PDF</a>` : ""}
+              ${u.plan && u.planPdf !== false ? `<a class="textlink" href="${planPdf(u)}" download>Verkaufsplan als PDF</a>` : ""}
             </div>
           </div></div></td>`;
         body.appendChild(d);
@@ -450,7 +453,7 @@
     if (!planbox) return;
     $("#planboxTitle").textContent = `Verkaufsplan ${unitName(u)}, ${u.levelName}`;
     const img = $("#planboxImg"); img.src = planJpg(u); img.alt = `Verkaufsplan ${unitName(u)}`;
-    $("#planboxPdf").href = planPdf(u);
+    $("#planboxPdf").href = planPdf(u); $("#planboxPdf").hidden = u.planPdf === false;
     planbox.classList.remove("is-zoom");
     zeigeBox();
   }
@@ -531,9 +534,9 @@
   function prefill(u) {
     $("#modalTitle").textContent = isShop(u) ? `Anfrage für das Geschäftslokal` : `Anfrage für Top ${u.top}`;
     const outs = u.out && u.out.length ? ", " + u.out.map((o) => `${o.type} ${m2(o.m2)} m²`).join(", ") : "";
-    $("#modalFacts").textContent = isShop(u) ? `Top ${u.top}, ${u.levelName}, ${m2(u.area)} m² Nutzfläche.` : `${u.levelName}, ${u.rooms} Zimmer, ${m2(u.area)} m² Wohnnutzfläche${outs}.`;
+    $("#modalFacts").textContent = isShop(u) ? `Top ${u.top}, ${u.levelName}, ${fl(u.area, u.areaCa)} m² Nutzfläche.` : `${u.levelName}, ${u.rooms} Zimmer, ${m2(u.area)} m² Wohnnutzfläche${outs}.`;
     $("#qTop").value = u.top;
-    const ta = $("#qMsg"); ta.value = isShop(u) ? `Ich interessiere mich für das Geschäftslokal (Top ${u.top}, ${m2(u.area)} m²). Bitte senden Sie mir die Unterlagen.` : `Ich interessiere mich für Top ${u.top} (${u.rooms} Zimmer, ${m2(u.area)} m²). Bitte senden Sie mir die Unterlagen.`;
+    const ta = $("#qMsg"); ta.value = isShop(u) ? `Ich interessiere mich für das Geschäftslokal (Top ${u.top}, ${fl(u.area, u.areaCa)} m²). Bitte senden Sie mir die Unterlagen.` : `Ich interessiere mich für Top ${u.top} (${u.rooms} Zimmer, ${m2(u.area)} m²). Bitte senden Sie mir die Unterlagen.`;
   }
   function openModal() {
     lastFocus = document.activeElement;

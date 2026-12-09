@@ -54,6 +54,8 @@ de = lambda n: ("%.2f" % n).replace(".", ",")
 # Zusammenlegung laut Pia Schelling 03.12.2026: Top 4 und Top 5 werden Top 4+5 (nicht in der Preisliste, Daten laut Verkaufsplan Index A)
 for alt in ("4", "5"): liste.pop(alt, None)
 liste["4+5"] = {"area": 115.33, "rooms": 4, "loggia": None, "balcony": 10.98, "terrace": None, "roof": None, "garden": None, "storage": 7.13, "price": 890000}
+# Geschaeftslokal laut Verkaufsunterlagen Elisabeth Rohr 09.12.2026 (Ecklokal mit 2 Bueros), noch ohne neuen Verkaufsplan
+liste["1"] = {"area": 172, "rooms": None, "loggia": None, "balcony": None, "terrace": None, "roof": None, "garden": None, "storage": 8, "price": 884000}
 ok(set(liste) == set(units), "Einheiten unterschiedlich: nur Liste %s, nur Finder %s" % (sorted(set(liste) - set(units)), sorted(set(units) - set(liste))))
 for top, u in units.items():
     L = liste.get(top)
@@ -71,8 +73,9 @@ for top, u in units.items():
 
     # Plan-PDF
     base = os.path.join(ROOT, "assets/plaene/zimmermannplatz-6-" + u["plan"])
-    ok(os.path.exists(base + ".pdf"), "Top %s Plan-PDF fehlt" % top)
     ok(os.path.exists(base + ".jpg"), "Top %s Plan-Bild fehlt" % top)
+    if u.get("planPdf") is False: continue  # vorlaeufiger Grundriss ohne Verkaufsplan-PDF
+    ok(os.path.exists(base + ".pdf"), "Top %s Plan-PDF fehlt" % top)
     if not os.path.exists(base + ".pdf"): continue
     t = re.sub(r"\s+", " ", PdfReader(base + ".pdf").pages[0].extract_text() or "")
     kenn = {0: "EG", 1: "1ST", 2: "2ST", 3: "3ST", 4: "1DG", 5: "2DG"}[u["level"]] + "/" + top.replace("+", "-")

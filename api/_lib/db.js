@@ -74,6 +74,10 @@ async function ensureSchema() {
       if (!TOPS.includes(top) || !STATUS.includes(status)) continue;
       await sql`UPDATE einheiten SET status = ${status}, updated_at = now(), updated_by = ${a.name} WHERE top = ${top}`;
     }
+    for (const [top, price] of Object.entries(a.preis || {})) {
+      if (!TOPS.includes(top)) continue;
+      await sql`UPDATE einheiten SET price = ${price}, updated_at = now(), updated_by = ${a.name} WHERE top = ${top}`;
+    }
   }
   ensured = true;
 }

@@ -26,6 +26,7 @@ Stand 02.10.2026
 - [x] Freigabe durch Daniel, gepusht und live geprüft am 02.10.2026 (Commit f8d7bca)
 
 ## Erledigt
+- **09.12.2026 Ecklokal und neue Visualisierung (live 09.12.):** Quelle Mail Elisabeth Rohr 09.12. (Visualisierung von Katharina Chavanne, Nutzung freigegeben) und Verkaufssujets Elisabeth Rohr. Straßen- und Luftrendering mit "Drogerie" statt "Bakery" (render-strasse-2026b.jpg, render-skyline-2026b.jpg, 1672 px aus den Sujets, Original per WeTransfer noch nicht geholt). Top 1: ca. 172 m², 2 Büros, Keller ca. 8 m², 884.000 € zzgl. USt., Status bleibt reserviert; Grundriss vorläufig als Bild aus dem Sujet ohne PDF (planPdf: false). Preis per Migration "2026-12-09 Elisabeth Rohr Geschaeftslokal" (AENDERUNGEN kann jetzt auch preis). Kennzahl Startseite 125 auf 172 m², ein Satz zum Ecklokal im Projekt-Text (Hero unverändert, Entscheidung Daniel).
 
 - 04.12.2026 LIVE (Freigabe Daniel, Mail Pia 03.12.): Top 7 verkauft, Top 14+15 verfügbar, Top 6 reserviert; Top 4 und Top 5 zusammengelegt zu Top 4+5 (115,33 m², 4 Zimmer, Balkon 10,98, Keller 7,13, 890.000 €, Plan Index A 24.11.); Zahlen auf der Seite 14 Wohneinheiten, 8 Altbau; Gesamt-PDF der Verkaufspläne zeigt noch Top 4 und 5 getrennt
 - 25.11.2026 LIVE (Freigabe Daniel): Innenvisualisierungen (Mail Pia 25.11., Stand 23.11.) in assets/img/innen (2000 px und 720 px); Wohnen-Karten mit Top 17 und Top 23, Ausstattung Böden (Top 14) und Bad (Top 23), Bilder im Finder auf Wunsch Daniel wieder entfernt, nur 4 Bilder im Repo
